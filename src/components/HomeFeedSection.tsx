@@ -2,18 +2,14 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowUp,
-  BookOpen,
   Calendar,
   ChevronLeft,
   ChevronRight,
   Clock,
-  Github,
-  GraduationCap,
-  Linkedin,
-  Mail,
   User,
 } from 'lucide-react';
-import { PROFILE, SocialLink } from '../data/about';
+import { PROFILE } from '../data/about';
+import { SocialIcon } from './SocialIcon';
 import { CATEGORIES, getCategoryMeta } from '../data/categories';
 import { formatPostDate, getAllPosts, getPostsByCategory } from '../data/posts';
 import { assetUrl } from '../utils/assetUrl';
@@ -21,21 +17,6 @@ import { useLang } from '../i18n/LanguageContext';
 import { DesktopLayoutMetrics } from './HomeMorphStage';
 
 const PAGE_SIZE = 5;
-
-function SocialIcon({ kind }: { kind: SocialLink['kind'] }) {
-  switch (kind) {
-    case 'github':
-      return <Github size={16} />;
-    case 'scholar':
-      return <GraduationCap size={17} />;
-    case 'openreview':
-      return <BookOpen size={16} />;
-    case 'linkedin':
-      return <Linkedin size={16} />;
-    case 'email':
-      return <Mail size={16} />;
-  }
-}
 
 const MiniLeafIcon: React.FC<{ color: string }> = ({ color }) => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}>

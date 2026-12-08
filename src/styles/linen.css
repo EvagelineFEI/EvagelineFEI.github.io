@@ -1957,7 +1957,8 @@ button {
 .feed-sidebar-socials {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-bottom: 18px;
 }
 
@@ -1965,8 +1966,8 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: rgba(242, 236, 224, 0.85);
   border: 1px solid rgba(132, 114, 86, 0.22);

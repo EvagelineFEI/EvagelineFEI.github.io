@@ -6,34 +6,16 @@ import {
   ChevronUp,
   ExternalLink,
   FileText,
-  Github,
-  GraduationCap,
   Heart,
-  Linkedin,
-  Mail,
   Sparkles,
   Wrench,
 } from 'lucide-react';
 import { TopBar } from '../components/TopBar';
 import { PressedFlowerBackdrop } from '../components/PressedFlowerBackdrop';
-import { ABOUT_FULL, PROFILE, SocialLink } from '../data/about';
+import { SocialIcon } from '../components/SocialIcon';
+import { ABOUT_FULL, PROFILE } from '../data/about';
 import { assetUrl } from '../utils/assetUrl';
 import { useLang } from '../i18n/LanguageContext';
-
-function SocialIcon({ kind }: { kind: SocialLink['kind'] }) {
-  switch (kind) {
-    case 'github':
-      return <Github size={15} />;
-    case 'scholar':
-      return <GraduationCap size={16} />;
-    case 'openreview':
-      return <BookOpen size={15} />;
-    case 'linkedin':
-      return <Linkedin size={15} />;
-    case 'email':
-      return <Mail size={15} />;
-  }
-}
 
 const ABOUT_TOC_ITEMS = [
   { id: 'about-bio', zh: '关于我', en: 'About Me' },

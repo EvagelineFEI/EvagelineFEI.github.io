@@ -1,7 +1,7 @@
 export interface SocialLink {
   label: string;
   href: string;
-  kind: 'github' | 'scholar' | 'openreview' | 'linkedin' | 'email';
+  kind: 'github' | 'scholar' | 'openreview' | 'linkedin' | 'x' | 'X' | 'twitter' | 'email';
 }
 
 export interface NewsItem {
@@ -58,6 +58,11 @@ export const PROFILE = {
       href: 'https://www.linkedin.com/in/%E4%BF%9E%E8%8F%B2-%E6%9D%8E-a69454331/',
       kind: 'linkedin',
     },
+    {
+      label: 'X',
+      href: 'https://x.com/YufeiLiBei',
+      kind: 'X',
+    },
     { label: 'Email', href: 'mailto:ylivm@connect.ust.hk', kind: 'email' },
   ] as SocialLink[],
 };
@@ -75,7 +80,7 @@ export const ABOUT_FULL = {
     {
       date: '2026.10',
       emoji: '🇭🇺',
-      en: 'Thanks EMLP! I visited Budapest,Vienna and Istanbul. This is my first time to Europe and being abroad.😝 I am really moved by the beautiful culture and history there, also with mamy thoughts...',
+      en: 'Thanks EMNLP! I visited Budapest,Vienna and Istanbul. This is my first time to Europe and being abroad.😝 I am really moved by the beautiful culture and history there, also with mamy thoughts...',
       zh: '我去了布达佩斯、维也纳和伊斯坦布尔。这是我第一次去欧洲，也是第一次出国。😝 我对那里美丽的文化和历史感到非常感动，也产生了许多思考...',
     },
     {
@@ -94,8 +99,8 @@ export const ABOUT_FULL = {
       date: '2024.12',
       emoji: '🎄',
       older: true,
-      en: 'GPTuner (the VLDB 2024 work) is selected for the 2024 ACM SIGMOD Research Highlight Awards!',
-      zh: 'GPTuner（VLDB 2024 论文）入选 2024 ACM SIGMOD Research Highlight Awards！',
+      en: 'GPTuner (the VLDB 2024 work) is selected for the 2024 ACM SIGMOD Research Highlight Awards! Thanks my senior Jiale who is talented and supported!',
+      zh: 'GPTuner（VLDB 2024 论文）入选 2024 ACM SIGMOD Research Highlight Awards！感谢才华横溢、对我很有耐心的劳大。',
     },
     {
       date: '2024.8',
@@ -218,7 +223,7 @@ export const ABOUT_FULL = {
       groupEn: 'Psychology',
       items: [
         {
-          zh: '对心理学抱有深厚热忱，并参与过相关志愿服务。我相信理解心理学是通往个体幸福的重要钥匙 💚',
+          zh: '对心理学很感兴趣，并参与过一些心理志愿服务。我相信理解心理学是通往个体幸福的重要钥匙 💚',
           en: "I'm deeply interested in psychology and have engaged in related voluntary work. I believe understanding psychology holds the key to individual happiness 💚",
         },
       ],

@@ -3,15 +3,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUp,
-  BookOpen,
   ChevronDown,
-  Github,
-  GraduationCap,
-  Linkedin,
-  Mail,
   User,
 } from 'lucide-react';
-import { PROFILE, SocialLink } from '../data/about';
+import { PROFILE } from '../data/about';
+import { SocialIcon } from './SocialIcon';
 import { CATEGORIES, CategoryMeta } from '../data/categories';
 import { formatPostDate, getPostsByCategory } from '../data/posts';
 import { assetUrl } from '../utils/assetUrl';
@@ -73,21 +69,6 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
 function easeOutCubic(t: number): number {
   const x = clamp01(t);
   return 1 - Math.pow(1 - x, 3);
-}
-
-function SocialIcon({ kind }: { kind: SocialLink['kind'] }) {
-  switch (kind) {
-    case 'github':
-      return <Github size={15} />;
-    case 'scholar':
-      return <GraduationCap size={16} />;
-    case 'openreview':
-      return <BookOpen size={15} />;
-    case 'linkedin':
-      return <Linkedin size={15} />;
-    case 'email':
-      return <Mail size={15} />;
-  }
 }
 
 const MiniLeafIcon: React.FC<{ color: string }> = ({ color }) => (
