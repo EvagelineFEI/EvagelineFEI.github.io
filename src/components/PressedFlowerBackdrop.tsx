@@ -307,14 +307,17 @@ const PressedFern: React.FC<{
 
 export const PressedFlowerBackdrop: React.FC<PressedFlowerBackdropProps> = ({ variant = 'home' }) => {
   const isHome = variant === 'home';
+  const isSubtle = variant === 'subtle';
   const isMixed = variant === 'mixed';
-  const k = isHome ? 1 : 0.5;
+  const k = isHome ? 1 : 0.82;
+  const mk = isHome ? 1 : 0.86;
 
   return (
     <div className="pressed-lantern-backdrop" aria-hidden="true">
       <div className={`lantern-warm-glow ${!isHome ? 'lantern-warm-glow--subtle' : ''}`} />
 
-      <svg className="pressed-lantern-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      {/* Desktop landscape pressed-flower composition (1440 x 900) */}
+      <svg className="pressed-lantern-svg pressed-lantern-svg--desktop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
         <defs>
           <filter id="paper-embedded-soft" x="-10%" y="-10%" width="120%" height="120%">
             <feGaussianBlur stdDeviation="0.45" />
@@ -375,6 +378,78 @@ export const PressedFlowerBackdrop: React.FC<PressedFlowerBackdropProps> = ({ va
                 <>
                   <PressedHydrangea x={696} y={844} scale={0.62} rotate={14} opacity={0.54} />
                   <PressedHydrangea x={1192} y={824} scale={0.64} rotate={18} opacity={0.56} />
+                </>
+              )}
+
+              {/* Extra 4 lush pressed blossoms for subcategory pages (blush cosmos, golden buttercup, lavender, pansy) */}
+              {isSubtle && (
+                <>
+                  <PressedCosmos x={138} y={488} scale={0.86} rotate={-16} opacity={0.4} idSuffix="cat-c1" />
+                  <PressedButtercup x={286} y={692} scale={0.88} rotate={18} opacity={0.44} />
+                  <PressedLavender x={1302} y={452} scale={0.96} rotate={-16} opacity={0.4} />
+                  <PressedPansy x={1172} y={718} scale={0.82} rotate={22} opacity={0.42} tone="lilac" idSuffix="cat-p2" />
+                </>
+              )}
+            </>
+          )}
+        </g>
+      </svg>
+
+      {/* Mobile portrait pressed-flower composition (420 x 880, brought inward so every blossom shines on phones) */}
+      <svg className="pressed-lantern-svg pressed-lantern-svg--mobile" viewBox="0 0 420 880" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <filter id="paper-embedded-soft-mobile" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="0.4" />
+          </filter>
+        </defs>
+
+        <g filter="url(#paper-embedded-soft-mobile)">
+          {isMixed ? (
+            /* === MOBILE MIXED HERBARIUM (Articles, About, Guestbook) === */
+            <>
+              <PressedFern x={36} y={260} scale={0.66} rotate={22} opacity={0.32} />
+              <PressedCosmos x={78} y={118} scale={0.72} rotate={-14} opacity={0.42} idSuffix="m-art-c1" />
+              <PressedChamomile x={346} y={136} scale={0.82} rotate={18} opacity={0.54} />
+              <PressedHydrangea x={208} y={88} scale={0.48} rotate={14} opacity={0.5} />
+
+              <PressedLavender x={366} y={392} scale={0.78} rotate={-16} opacity={0.4} />
+              <PressedButtercup x={72} y={418} scale={0.72} rotate={20} opacity={0.46} />
+              <PressedHydrangea x={224} y={356} scale={0.5} rotate={-18} opacity={0.48} />
+
+              <PressedPansy x={338} y={626} scale={0.68} rotate={-20} opacity={0.42} tone="periwinkle" idSuffix="m-art-p1" />
+              <PressedChamomile x={76} y={672} scale={0.76} rotate={-14} opacity={0.5} />
+              <PressedCosmos x={218} y={766} scale={0.68} rotate={22} opacity={0.38} idSuffix="m-art-c2" />
+              <PressedFern x={386} y={848} scale={0.7} rotate={-16} flipX opacity={0.32} />
+            </>
+          ) : (
+            /* === MOBILE HOMEPAGE & CATEGORY PAPER-LANTERN SCATTER === */
+            <>
+              {/* Upper shoulders beside the centered Polaroid */}
+              <PressedFern x={28} y={268} scale={0.68} rotate={22} opacity={0.34 * mk} />
+              <PressedPansy x={68} y={128} scale={0.72} rotate={-22} opacity={0.48 * mk} tone="periwinkle" idSuffix="m-top-left" />
+              <PressedHydrangea x={128} y={68} scale={0.48} rotate={-12} opacity={0.56 * mk} />
+              <PressedChamomile x={352} y={144} scale={0.94} rotate={18} opacity={0.62 * mk} />
+              <PressedHydrangea x={372} y={248} scale={0.54} rotate={20} opacity={0.56 * mk} />
+
+              {/* Inward center-mid blossoms peeking through open linen breathing room */}
+              <PressedButtercup x={66} y={404} scale={0.78} rotate={15} opacity={0.52 * mk} />
+              <PressedHydrangea x={214} y={318} scale={0.54} rotate={-16} opacity={0.54 * mk} />
+              <PressedFern x={390} y={474} scale={0.72} rotate={-18} flipX opacity={0.34 * mk} />
+
+              {/* Lower-mid blossoms around mobile category leaves & feed */}
+              <PressedPansy x={338} y={624} scale={0.72} rotate={-18} opacity={0.46 * mk} tone="lilac" idSuffix="m-mid-right" />
+              <PressedChamomile x={74} y={680} scale={0.82} rotate={-16} opacity={0.58 * mk} />
+              <PressedHydrangea x={218} y={556} scale={0.52} rotate={24} opacity={0.52 * mk} />
+              <PressedButtercup x={194} y={764} scale={0.66} rotate={-14} opacity={0.46 * mk} />
+              <PressedFern x={46} y={848} scale={0.68} rotate={12} opacity={0.34 * mk} />
+
+              {/* Extra 4 pressed blossoms for subcategory pages on mobile portrait */}
+              {isSubtle && (
+                <>
+                  <PressedCosmos x={62} y={288} scale={0.68} rotate={-16} opacity={0.42} idSuffix="m-cat-c1" />
+                  <PressedLavender x={364} y={362} scale={0.76} rotate={-18} opacity={0.4} />
+                  <PressedCosmos x={332} y={506} scale={0.62} rotate={22} opacity={0.38} idSuffix="m-cat-c2" />
+                  <PressedButtercup x={352} y={748} scale={0.68} rotate={20} opacity={0.46} />
                 </>
               )}
             </>

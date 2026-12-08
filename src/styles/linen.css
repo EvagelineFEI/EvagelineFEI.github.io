@@ -156,6 +156,10 @@ body {
   display: block;
 }
 
+.pressed-lantern-svg--mobile {
+  display: none;
+}
+
 /* Ambient Drifting Afternoon Dappled Window Leaf Shadows (Home) */
 @keyframes dappleDrift {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
@@ -2291,6 +2295,15 @@ button {
 }
 
 @media (max-width: 780px) {
+  .pressed-lantern-svg--desktop {
+    display: none;
+  }
+  .pressed-lantern-svg--mobile {
+    display: block;
+  }
+  .linen-paper {
+    background-color: rgba(250, 246, 238, 0.86);
+  }
   .top-bar {
     padding: 12px 16px;
   }
