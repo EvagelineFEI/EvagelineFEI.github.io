@@ -6,7 +6,7 @@ date: "2026-09-20"
 readingMinutes: 187
 categories: ["tech"]
 originalCategories: ["技术库存"]
-cover: "upload/from-gpt2-to-kimi3-10.jpg"
+cover: "./from-gpt2-to-kimi3-10.jpg"
 excerpt: "Source: https://x.com/waterloo_intern/status/2081762065392541951 Twenty-two thousand five hundred and eighty. That’s how many GPT-2 (2019) models fit"
 excerptEn: "An in-depth architectural walkthrough tracing modern LLM evolution from GPT-2 (2019) to Kimi-3, covering attention, MoE, scaling, and inference."
 ---
@@ -14,8 +14,8 @@ excerptEn: "An in-depth architectural walkthrough tracing modern LLM evolution f
 <blockquote>
 <p>Source: <a href="https://x.com/waterloo_intern/status/2081762065392541951">https://x.com/waterloo_intern/status/2081762065392541951</a></p>
 </blockquote>
-<p><img src="upload/from-gpt2-to-kimi3-01.jpg" alt="from-gpt2-to-kimi3-01.jpg"></p>
-<p><img src="upload/from-gpt2-to-kimi3-02.jpg" alt="from-gpt2-to-kimi3-02.jpg"></p>
+<p><img src="./from-gpt2-to-kimi3-01.jpg" alt="from-gpt2-to-kimi3-01.jpg"></p>
+<p><img src="./from-gpt2-to-kimi3-02.jpg" alt="from-gpt2-to-kimi3-02.jpg"></p>
 <p>Twenty-two thousand five hundred and eighty. That’s how many GPT-2 (2019) models fit inside KimiK3 (2026). We scaled up by a factor of 22,580 in seven years. But is it just... scale?<br>
 Kimi-K3于2026年7月底正式发布，堪称规模最大的开源模型，它的参数规模是GPT-2的22,580倍。也就是说，在LLM出世以来，研究人员已经把它从小小的GPT-2 “养大” 了这么多。</p>
 <blockquote>
@@ -24,14 +24,14 @@ Kimi-K3于2026年7月底正式发布，堪称规模最大的开源模型，它�
 <p>该博客围绕这个问题展开。回答是显而易见的：当然不只是一味地增多block，加入更多的layer。随着模型规模变大，处理的数据变多，任务更难，模型的架构也在变得复杂，越来越多巧妙的设计出现，用于处理复杂的信息流。</p>
 <p>就像一个信息管理系统，当处理的数据越来越复杂的时候，内部的组织架构也要随着升级。</p>
 <p>In this worklog, I’ll walk through how we got here and how much, or how little, has actually changed since then. We’ll trace the major architectural developments leading to KimiK3.</p>
-<p><img src="upload/from-gpt2-to-kimi3-03.jpg" alt="from-gpt2-to-kimi3-03.jpg"></p>
+<p><img src="./from-gpt2-to-kimi3-03.jpg" alt="from-gpt2-to-kimi3-03.jpg"></p>
 <h2 id="gpt-2">GPT-2</h2>
 <blockquote>
 <p>通过GPT2来介绍最基本的Attention架构，如果你已经很熟悉，可以跳过这一节！</p>
 </blockquote>
 <p>GPT-2 is a decoder-only architecture:<br>
 为什么叫decoder-only架构呢？因为传统的Transformer架构长这样:<br>
-<img src="upload/Pasted image 20260905162059-pmbz.png" alt="Pasted image 20260905162059-pmbz.png"></p>
+<img src="./Pasted-image-20260905162059-pmbz.png" alt="Pasted image 20260905162059-pmbz.png"></p>
 <p>而GPT架构的大致代码如下，只保留了右边的Decoder，所以是Decoder Only :</p>
 <pre><code class="hljs language-python">tok_emb = self.transformer.wte(idx) <span class="hljs-comment"># token embeddings of shape (b, t, n_embd)</span>
 pos_emb = self.transformer.wpe(pos) <span class="hljs-comment"># position embeddings of shape (t, n_embd)</span>
@@ -64,7 +64,7 @@ Q   A   ✓ ✓ ✓ ✓
 <p>Decoder-only 的信息流和“逐 token 生成文本”这个任务天然匹配，所以特别适合做生成式大模型；BERT 的 Encoder-only 则更适合“理解已有文本”，而不是连续生成。</p>
 </blockquote>
 <p>The input receives token and positional embeddings:</p>
-<p><img src="upload/from-gpt2-to-kimi3-04.jpg" alt="from-gpt2-to-kimi3-04.jpg"></p>
+<p><img src="./from-gpt2-to-kimi3-04.jpg" alt="from-gpt2-to-kimi3-04.jpg"></p>
 <p>Each transformer block, zoomed in, looks like this:</p>
 <pre><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Block</span>(nn.Module):
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, config</span>):
@@ -79,7 +79,7 @@ Q   A   ✓ ✓ ✓ ✓
         x = x + self.mlp(self.ln_2(x))
         <span class="hljs-keyword">return</span> x
 </code></pre>
-<p><img src="upload/from-gpt2-to-kimi3-05.jpg" alt="from-gpt2-to-kimi3-05.jpg"></p>
+<p><img src="./from-gpt2-to-kimi3-05.jpg" alt="from-gpt2-to-kimi3-05.jpg"></p>
 <p>The attention process:</p>
 <pre><code class="hljs language-python">       B, T, C = x.size() <span class="hljs-comment"># batch size, sequence length, embedding dimensionality (n_embd)</span>
 
@@ -113,7 +113,7 @@ Q   A   ✓ ✓ ✓ ✓
 <p>Once the final hidden-state matrix is produced, <em>the language-model head maps it into vocabulary logits</em>. During autoregressive decoding, only the logits at the final position are needed to select the next token.<br>
 生成式语言模型需要输出下一个词，它是根据概率来选择下一个词到底输出什么的，所以就出现上面提到的“<em>the language-model head maps it into vocabulary logits</em>”， 表示LLM head把每个位置的 hidden state 转换成“词表里每个 token 作为下一个 token 的未归一化分数”,然后由softmax转化为概率，选择对应概率最高的那个词。</p>
 <p>This is an inefficiency of decoder-only generation: the model computes representations for every input position, but each decode step consumes only the final position’s logits. Without caching, much of that work would be repeated for the next token.<br>
-<img src="upload/from-gpt2-to-kimi3-06.png" alt="from-gpt2-to-kimi3-06.png"></p>
+<img src="./from-gpt2-to-kimi3-06.png" alt="from-gpt2-to-kimi3-06.png"></p>
 <p>The KV cache comes from a straightforward observation: after appending the generated token to the input, the model would otherwise recompute projections for all previous tokens. Storing their key and value vectors avoids that redundant work.<br>
 为什么我们需要KV cache呢？因为每次在生成下一个词的时候，我们都利用了前面词的信息。<br>
 假设当前输入是：</p>
@@ -282,7 +282,7 @@ FlashAttention 并没有把标准 Softmax Attention 的数学计算量从 $O(N^2
 
 The same process <span class="hljs-keyword">is</span> easier to see visually. Each decode step performs two ND reads <span class="hljs-keyword">and</span> two 1D writes to HBM, <span class="hljs-keyword">while</span> the KV cache grows linearly, <span class="hljs-keyword">in</span> O(N), <span class="hljs-keyword">with</span> the sequence length.
 </code></pre>
-<p><img src="upload/from-gpt2-to-kimi3-07.png" alt="from-gpt2-to-kimi3-07.png"></p>
+<p><img src="./from-gpt2-to-kimi3-07.png" alt="from-gpt2-to-kimi3-07.png"></p>
 <p>Notice the excessive reads and writes, which this paper replaces with:</p>
 <pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">forward</span>(<span class="hljs-params">self, x, mask=<span class="hljs-literal">None</span>, cache=<span class="hljs-literal">None</span></span>):
   <span class="hljs-comment"># x is b,t,d</span>
@@ -324,7 +324,7 @@ Compute the weighted average of the values.</p>
 <p>A finite cache must overwrite or combine with information already stored. The state from token i-1 does not receive its own slot; it is added to the same D by D matrix. New queries can therefore no longer retrieve a perfectly isolated representation of each earlier token.</p>
 <p>That addition is also the source of the efficiency gain. Updating the cache additively rather than by concatenation prevents it from growing in O(N), but the same operation causes information to interfere. DeltaNet addresses this loss of recoverability.</p>
 <p>Linear Attention解决了Softmax Attention的问题，但是也带来了新的问题，比如单纯的修改历史累计状态无法对历史记忆做细粒度的控制。所以之后有一系列的工作在不断改进这个问题。DeltaNet 通过类似误差修正的写入规则，让同一个 Key 对应的旧值可以被新值覆盖，而不是一直叠加。</p>
-<p><img src="upload/from-gpt2-to-kimi3-08.png" alt="from-gpt2-to-kimi3-08.png"></p>
+<p><img src="./from-gpt2-to-kimi3-08.png" alt="from-gpt2-to-kimi3-08.png"></p>
 <p>Eloquently put by Schlag’s paper (Fast Weight Programmers): “when the sequence length exceeds storage capacity, the model may end up in an overcapacity regime. To properly operate under such a regime, the model should learn to dynamically interact with the memory contents and selectively decide which key-value associations to keep and which ones to delete. The purely additive instruction may be inappropriate for this purpose…. endlessly adding new associations to a memory of finite size, as in Eq. 17, inevitably will reach a limit.“</p>
 <p>The regime that makes linear attention attractive, where N is much larger than D, also exposes its main limitation. Once the state exceeds its effective capacity, associations begin to interfere because the update is additive and nothing leaves the cache.</p>
 <pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">forward</span>(<span class="hljs-params">self, x, mask=<span class="hljs-literal">None</span>, cache=<span class="hljs-literal">None</span></span>):
@@ -366,7 +366,7 @@ $Δv=v_new−v_old$</p>
 <p>最后只写入这个差值：$S_{\text{new}} = S_{\text{old}} + k^\top\Delta v$</p>
 <p>也就是：$S_{\text{new}} = S_{\text{old}} + k^\top (v_{\text{new}}-v_{\text{old}})$</p>
 <p>这就是所谓的 <strong>delta update</strong>：只写入误差或增量，而不是重复写入完整内容。<br>
-<img src="upload/from-gpt2-to-kimi3-09.jpg" alt="from-gpt2-to-kimi3-09.jpg"></p>
+<img src="./from-gpt2-to-kimi3-09.jpg" alt="from-gpt2-to-kimi3-09.jpg"></p>
 <p>Take a single association written as S = k.T @ v. If read back with the same key and you get k @ (k.T @ v), which is (k @ k.T) v, which is the squared norm of k times v. So read returns scaled by key's squared norm, and if normalize k to unit length, or just divide result by norm, get v back exactly.</p>
 <p>Q is also a learned pointer. Wq and Wk read the same residual stream, and the query for a fact points at the key direction that fact was written into. The update first asks what information the current key retrieves from the cache. It subtracts that existing information from the value we want to store, multiplies the key by the difference, and adds the result back. Old information is removed and new information is written in its place.</p>
 <p>上图举了一个具体的例子：<br>
@@ -445,7 +445,7 @@ o = torch.cat(outs, dim=<span class="hljs-number">2</span>)
 </code></pre>
 <p>A chunked formulation provides a more efficient approach. The mechanics are easier to understand through an example:<br>
 Linear Attention的分块如下图所示，从左到右看<br>
-<img src="upload/from-gpt2-to-kimi3-10.jpg" alt="from-gpt2-to-kimi3-10.jpg"></p>
+<img src="./from-gpt2-to-kimi3-10.jpg" alt="from-gpt2-to-kimi3-10.jpg"></p>
 <p>Setting <code>C=N</code> recovers standard <code>O(N^2)</code> attention, while <code>C=1</code> gives regular linear attention.<br>
 将一个长度为 <code>L</code> 的序列分成若干块，每块包含 <code>C</code> 个 token。$C=N$ 会退化成完整 attention, 而$C=1$  就是是普通线性 attention</p>
 <p>Intermediate values we interpolate between trade additional within-chunk work for better hardware utilization. In practice, C is often 64 or 128 because tensor-core instructions operate efficiently at that granularity; UMMA is one example.<br>
@@ -574,7 +574,7 @@ $$2 \times \frac{L}{C} \times C d^2 = 2 L d^2$$<br>
 The next step is to extend the same approach to DeltaNet.<br>
 前面都是在说Linear Attention要如何分块，现在来看看在Linear Attention上改进的DeltaNet要如何工作吧。</p>
 </blockquote>
-<p><img src="upload/from-gpt2-to-kimi3-12.jpg" alt="from-gpt2-to-kimi3-12.jpg"></p>
+<p><img src="./from-gpt2-to-kimi3-12.jpg" alt="from-gpt2-to-kimi3-12.jpg"></p>
 <p>The underlying issue is simple: the chunking method used for purely additive attention does not directly apply to the delta updates:</p>
 <pre><code class="hljs language-python">v_old = k_i @ S                  
 u_i  = b_i * (v_i - v_old)
@@ -824,7 +824,7 @@ S_new=k@v
 <span class="hljs-comment"># cache=S_old+S_new</span>
 cache=alpha * S_old + S_new
 </code></pre>
-<p><img src="upload/from-gpt2-to-kimi3-14.png" alt="from-gpt2-to-kimi3-14.png"></p>
+<p><img src="./from-gpt2-to-kimi3-14.png" alt="from-gpt2-to-kimi3-14.png"></p>
 <p>This is the Mamba-2 contribution. We decay the previous cache, then add the new cache at full strength, preventing the state from growing without bound.<br>
 Uniformly decaying all key-value associations at each time step by a dynamic ratio is a working approach, and it's what Mamba does. But it doesn't account for the varying importance of different key-value associations.<br>
 That is, if the model needs to forget one specific association, all associations are forgotten equally. The Delta rule, in contrast, can update a single fact but has no way to make the rest of the facts decay.<br>
@@ -871,7 +871,7 @@ S = S + k[t].T @ u
 <p>所以 chunk 初始状态到第 $r$ 个位置时变成 $\gamma_r S_0$</p>
 <p>The implementation uses the same DeltaNet reparameterization described in the previous section. The mathematics is nearly identical, with one addition: a data-dependent scalar between zero and one that controls the decay of the previous state. This combines effective key-value association learning with adaptive memory management.</p>
 <p>The corresponding code changes are shown below:<br>
-<img src="upload/from-gpt2-to-kimi3-15.jpg" alt="from-gpt2-to-kimi3-15.jpg"></p>
+<img src="./from-gpt2-to-kimi3-15.jpg" alt="from-gpt2-to-kimi3-15.jpg"></p>
 <p>The γʳ/γⁱ term accounts for cumulative decay. A token written at time step x and read at x+t has been multiplied by αₓαₓ₊₁αₓ₊₂…αₓ₊ₜ. This is the multiplicative analogue of a prefix-sum calculation.</p>
 <p>假设某条信息是在 chunk 内第 $i$ 个 token 写入的，现在在第 $r$ 个 token 读取，且 $r \ge i$。</p>
 <p>这条信息只会经历 $i$ 之后的衰减 $\alpha_{i+1}\alpha_{i+2}\cdots\alpha_r$，</p>
@@ -956,7 +956,7 @@ S = gC * S + (
 
 <span class="hljs-comment">#[γC/γ1, γC/γ2, …, γC/γC]</span>
 </code></pre>
-<p><img src="upload/from-gpt2-to-kimi3-16.jpg" alt="from-gpt2-to-kimi3-16.jpg"></p>
+<p><img src="./from-gpt2-to-kimi3-16.jpg" alt="from-gpt2-to-kimi3-16.jpg"></p>
 <p>🎉 如果你学到了这里，那么你对一整条linear attention的发展、优化历史就了解得差不多了，给你来个小小总结表格作为彩蛋：</p>
 
 
@@ -996,9 +996,9 @@ S = gC * S + (
 <p>Kimi Linear <strong>improves on Gated DeltaNet by introducing fine-grained gating</strong>. Instead of a single scalar decay, it learns a separate decay value for each channel.<br>
 Kimi Linear则是通过更细粒度的遗忘设计，进一步提升了Gated DeltaNet的表现。用一句话总结：<br>
 <strong>Gated DeltaNet 学习“每个 token 应该遗忘多少”；Kimi Linear 进一步学习“每个 channel（维度）应该遗忘多少”。</strong><br>
-<img src="upload/from-gpt2-to-kimi3-17.jpg" alt="from-gpt2-to-kimi3-17.jpg"></p>
+<img src="./from-gpt2-to-kimi3-17.jpg" alt="from-gpt2-to-kimi3-17.jpg"></p>
 <p>The KDA update rule remains similar, but the code now looks more like this:<br>
-<img src="upload/from-gpt2-to-kimi3-18.jpg" alt="from-gpt2-to-kimi3-18.jpg"></p>
+<img src="./from-gpt2-to-kimi3-18.jpg" alt="from-gpt2-to-kimi3-18.jpg"></p>
 
 
 
@@ -1131,7 +1131,7 @@ Kimi Linear则是通过更细粒度的遗忘设计，进一步提升了Gated Del
 <li>之前我们提到SwiGLU是比传统MLP更加现代化的FFN设计，但是这里，它被换成了MOE，通过更多的参数量，换取更高效准确的决策。</li>
 <li>下方右图有个红框，表示Kimi Linear加入了Alpha Projection。这里面的Alpha就是用来表示“每个 channel（维度）应该遗忘多少”。</li>
 </ul>
-<p><img src="upload/from-gpt2-to-kimi3-19.jpg" alt="from-gpt2-to-kimi3-19.jpg"></p>
+<p><img src="./from-gpt2-to-kimi3-19.jpg" alt="from-gpt2-to-kimi3-19.jpg"></p>
 <p>The later sections cover MLA and MoE in more detail. <strong>For now, the important point is that this is not blind scaling</strong>. The additional capacity has a specific mathematical purpose: the per-channel scale gives the model finer control over memory decay.</p>
 <p>Scaling laws remain relevant, but capacity must be added in the right place and in a form the system can use. Each architecture in this progression adds capacity to address a concrete limitation in the preceding system.</p>
 <p>关于MLA和MOE，之后的章节会有更详细的介绍。到目前，我们可以看到，并不是参数更多，模型越堆越大，效果更好，只有伴随着模型结构和算法的进步，我们才实现越来越可靠的scaling。</p>
@@ -1220,7 +1220,7 @@ x(4096) ----------------&gt; c(512)
                          c ----------&gt; V(4096)
 </code></pre>
 <p>这三个矩阵 $W_{DKV}$​, $W_{UK}$​,  $W_{UV}​$ 全部通过训练学习。<br>
-<img src="upload/from-gpt2-to-kimi3-19.jpg" alt="from-gpt2-to-kimi3-19.jpg"></p>
+<img src="./from-gpt2-to-kimi3-19.jpg" alt="from-gpt2-to-kimi3-19.jpg"></p>
 <p>We will begin with the more direct changes: Gated MLA, latent-space MoE, and SiTU activations.</p>
 <p>Gated MLA determines how much of each retrieved feature passes from MLA into the residual stream. It does this through element-wise multiplication with a gate projected from the input.<br>
 知道了MLA是什么之后，再来看看KimiK3里面用到的Gated MLA。这个Gate主要是用来控制残差连接里面的信息的。<br>
@@ -1338,7 +1338,7 @@ $$FFN(x)=W_2​(SiLU(W_1​x)⊙W_3​x)$$</p>
 </blockquote>
 <p>因为SiTU并不是硬件已有的优化算子。所以理论上好，实际上慢，需要 fused kernel来加速（把原本需要多个 GPU kernel 分别执行的操作，合并成一个 kernel 一次完成）。</p>
 <p>The model also down-projects inputs to the shared experts and up-projects their final sum:</p>
-<p><img src="upload/from-gpt2-to-kimi3-21.jpg" alt="from-gpt2-to-kimi3-21.jpg"></p>
+<p><img src="./from-gpt2-to-kimi3-21.jpg" alt="from-gpt2-to-kimi3-21.jpg"></p>
 <p>这张图解释的是 <strong>Kimi K3 对 MoE（Mixture-of-Experts）的一个重要优化：Latent-space MoE（潜空间 MoE）</strong>。</p>
 <p>This illustrates a recurring challenge in model inference. Without a fused kernel, the new activation is almost 3x slower than the original path. One offsetting optimization is that the experts operate in a compressed latent space, which makes their forward pass much faster and nearly halves the FLOPs.<br>
 从上图右边我们可以看到K3除了expert activation有变化之外，还多了上下两个绿色模块<code>down_proj</code> 和 <code>up_proj</code> ，这就是latent space优化，具体来说，</p>
@@ -1439,7 +1439,7 @@ $$k_{1,101}, k_{2,101}, k_{3,101}, k_{4,101}$$<br>
 <p>Layer 50 更需要 Block 4 的表示。</p>
 </blockquote>
 <p>所以：$q_l​$&nbsp;是&nbsp;layer-specific&nbsp;的​，而 $k_{i,t}​$ 是&nbsp;token-specific&nbsp;+&nbsp;depth-specific&nbsp;的​。因此最终的 αi,t(l)​ 依然是 <strong>token dependent</strong>。</p>
-<p><img src="upload/from-gpt2-to-kimi3-22.jpg" alt="from-gpt2-to-kimi3-22.jpg"></p>
+<p><img src="./from-gpt2-to-kimi3-22.jpg" alt="from-gpt2-to-kimi3-22.jpg"></p>
 <p>The model therefore does not have to condition only on its immediate predecessor. AttnRes gives each layer selective access to earlier layer outputs, allowing its learned query to retrieve the representations most useful for the current computation.</p>
 <p>The pseudocode below applies the same idea at block granularity. <strong>A block is the element-wise sum of the attention and MLP outputs accumulated across 12 decoder layers</strong>, stored as a single depth representation for later AttnRes mixing.<br>
 例如 $B_1​=ΔAttn_1​+ΔMLP_1​+⋯+ΔAttn_{12}​+ΔMLP_{12}$​ , 然后把 $B_1​$ 作为一个整体保存。</p>

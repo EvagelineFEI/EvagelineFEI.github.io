@@ -26,7 +26,7 @@ export interface PublicationItem {
 export const PROFILE = {
   nameEn: 'Yufei Li',
   nameZh: '李俞菲',
-  avatar: 'upload/feifei_1.jpeg',
+  avatar: 'images/profile/feifei_1.jpeg',
   roleEn: 'PhD Student · CSE @ HKUST',
   roleZh: '香港科技大学 (HKUST) 计算机系博士生',
   taglineZh: '一起探索技术与抽象，人文与哲学之美吧！',
@@ -68,10 +68,16 @@ export const ABOUT_FULL = {
     'When I was an undergraduate, I was fortunate to be in <a href="https://ids-lab-asia.github.io/" target="_blank" rel="noopener noreferrer"><strong>IDs Lab | SCU</strong></a>, where I studied and grew with my dear advisor and lab-mates. Before that, I worked with <a href="https://cs.scu.edu.cn/info/1289/17180.htm" target="_blank" rel="noopener noreferrer"><strong>Prof. Yuanhang Zheng</strong></a> on Intelligent Decision.',
   ],
   bioParagraphsZh: [
-    '我是李俞菲（Yufei Li），目前在香港科技大学（HKUST）计算机科学与工程系攻读博士学位，师从 <a href="https://www.cse.ust.hk/~yqsong/" target="_blank" rel="noopener noreferrer"><strong>宋阳秋（Yangqiu Song）教授</strong></a>。我的研究兴趣包括 <strong>神经网络数据库（Neural Database）</strong>、<strong>溯因推理（Abductive Reasoning）</strong> 以及 <strong>AI 驱动的深度探索与科研发现（AI-Driven Deep Discovery &amp; Research）</strong>。',
+    '我是俞菲（Yufei Li），目前在香港科技大学（HKUST）计算机科学与工程系攻读博士学位，师从 <a href="https://www.cse.ust.hk/~yqsong/" target="_blank" rel="noopener noreferrer"><strong>宋阳秋（Yangqiu Song）教授</strong></a>。我的研究兴趣包括 <strong>神经网络数据库（Neural Database）</strong>、<strong>溯因推理（Abductive Reasoning）</strong> 以及 <strong>AI 驱动的深度探索与科研发现（AI-Driven Deep Discovery &amp; Research）</strong>。',
     '本科期间，我有幸加入四川大学 <a href="https://ids-lab-asia.github.io/" target="_blank" rel="noopener noreferrer"><strong>IDs Lab | SCU</strong></a>，与亲爱的导师和实验室伙伴们一同学习与成长；此前也曾跟随 <a href="https://cs.scu.edu.cn/info/1289/17180.htm" target="_blank" rel="noopener noreferrer"><strong>郑远航教授</strong></a> 从事智能决策方向的研究。',
   ],
   news: [
+    {
+      date: '2026.10',
+      emoji: '🇭🇺',
+      en: 'Thanks EMLP! I visited Budapest,Vienna and Istanbul. This is my first time to Europe and being abroad.😝 I am really moved by the beautiful culture and history there, also with mamy thoughts...',
+      zh: '我去了布达佩斯、维也纳和伊斯坦布尔。这是我第一次去欧洲，也是第一次出国。😝 我对那里美丽的文化和历史感到非常感动，也产生了许多思考...',
+    },
     {
       date: '2026.8',
       emoji: '🇭🇺',
@@ -82,7 +88,7 @@ export const ABOUT_FULL = {
       date: '2025.11',
       emoji: '😺',
       en: 'Thanks to the support of Prof. Yangqiu Song, I traveled to Suzhou and attended EMNLP 2025, where I made new friends and got to know what is going on in the NLP community. (Beautiful Suzhou, with well-preserved culture, is a delicate artwork💚)',
-      zh: '感谢宋阳秋教授的支持，我前往苏州参加了 EMNLP 2025，结识了许多新朋友，也近距离感受了 NLP 社区的前沿脉动。（文化底蕴深厚的苏州，本身就是一件精巧的艺术品💚）',
+      zh: '感谢宋老师的支持，我前往苏州参加了 EMNLP 2025，结识了许多新朋友，也近距离感受了 NLP 社区的前沿脉动。（文化底蕴深厚的苏州，本身就是一件精巧的艺术品💚）',
     },
     {
       date: '2024.12',

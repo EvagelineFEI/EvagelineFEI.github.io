@@ -74,8 +74,16 @@ const ALL_POSTS: BlogPost[] = Object.entries(rawModules)
       ? (data.categories as CategorySlug[])
       : (['tech'] as CategorySlug[]);
 
+    const resolvedSlug = String(data.slug || fallbackSlug);
+    const rawCover = data.cover ? String(data.cover) : null;
+    const resolvedCover = rawCover
+      ? rawCover.startsWith('./')
+        ? `images/posts/${resolvedSlug}/${rawCover.slice(2)}`
+        : rawCover
+      : null;
+
     return {
-      slug: String(data.slug || fallbackSlug),
+      slug: resolvedSlug,
       title: String(data.title || fallbackSlug),
       titleEn: String(data.titleEn || data.title || fallbackSlug),
       date: String(data.date || '2024-01-01'),
@@ -84,7 +92,7 @@ const ALL_POSTS: BlogPost[] = Object.entries(rawModules)
       originalCategories: Array.isArray(data.originalCategories)
         ? (data.originalCategories as string[])
         : [],
-      cover: data.cover ? String(data.cover) : null,
+      cover: resolvedCover,
       excerpt: String(data.excerpt || ''),
       excerptEn: String(data.excerptEn || data.excerpt || ''),
       content,

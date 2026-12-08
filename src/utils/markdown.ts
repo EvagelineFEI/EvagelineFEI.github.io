@@ -99,13 +99,22 @@ function renderMathInHtml(html: string): string {
     .join('');
 }
 
-export function renderArticleContent(rawContent: string): { html: string; headings: TocHeading[] } {
+export function renderArticleContent(
+  rawContent: string,
+  postSlug?: string
+): { html: string; headings: TocHeading[] } {
   const parsed = marked.parse(rawContent, { async: false }) as string;
 
-  // Rewrite upload/... image and link paths relative to Vite BASE_URL
+  // Resolve both per-post relative "./filename" -> "images/posts/<slug>/filename"
+  // and explicit "images/..." / "upload/..." paths relative to Vite BASE_URL
   const withResolvedAssets = parsed.replace(
-    /(src|href)=["'](\/?upload\/[^"']+)["']/gi,
-    (_, attr, path) => `${attr}="${assetUrl(path)}"`
+    /(src|href)=["'](\.\/[^"']+|\/?(?:images|upload)\/[^"']+)["']/gi,
+    (_, attr, rawPath: string) => {
+      if (rawPath.startsWith('./') && postSlug) {
+        return `${attr}="${assetUrl(`images/posts/${postSlug}/${rawPath.slice(2)}`)}"`;
+      }
+      return `${attr}="${assetUrl(rawPath)}"`;
+    }
   );
 
   // Render KaTeX formulas

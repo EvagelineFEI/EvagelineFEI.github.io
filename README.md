@@ -64,28 +64,36 @@ npm run preview
 
 ---
 
-## 三、如何更换头像与添加图片素材
+## 三、如何更换头像与管理文章图片
 
-所有本地图片统一放在 **`public/upload/`** 文件夹下。
+项目采用**按用途 + 按文章分目录**的清晰图片管理结构，所有图片统一放在 `public/images/` 下：
+
+```text
+public/images/
+├── profile/                    # 个人头像（feifei_1.jpeg）
+├── covers/                     # 多篇复用的公共封面图库（宇宙好美、苏打绿、春天-冬天等）
+└── posts/
+    ├── from-gpt2-to-kimi3-explained/           # 每篇文章一个独立小目录（目录名 = 文章 slug）
+    ├── ppo-grpo-shu-xue-he-dai-ma-jiao-du-de-xue-xi/
+    ├── 1711812351410/                          # 《布洛格的第一天》摄影配图
+    └── <你的新文章slug>/                        # 新文章图片直接放这里！
+```
 
 ### 1. 更换个人头像
-- **方式 A（最省事）**：直接用新照片覆盖 `public/upload/feifei_1.jpeg`（保持同名即可，首页拍立得、左侧栏、About 页面会自动同步更新）。
-- **方式 B（使用新文件名）**：把新照片放进 `public/upload/`（例如 `public/upload/avatar_2027.jpg`），然后修改两处：
-  1. `src/data/about.ts` 中的 `avatar: 'upload/avatar_2027.jpg'`
-  2. `index.html` 中 `og:image` 与 JSON-LD `image` 字段（可选，便于分享预览与搜索引擎抓取新头像）
+- **方式 A（最省事）**：直接用新照片覆盖 `public/images/profile/feifei_1.jpeg`（保持同名即可，首页拍立得、左侧栏、About 页面会自动同步更新）。
+- **方式 B（使用新文件名）**：把新照片放进 `public/images/profile/`（例如 `avatar_2027.jpg`），然后修改两处：
+  1. `src/data/about.ts` 中的 `avatar: 'images/profile/avatar_2027.jpg'`
+  2. `index.html` 中 `og:image` 与 JSON-LD `image` 字段
 
-### 2. 为新博客文章添加封面图或插图
-1. 将图片放入 `public/upload/`，例如 `public/upload/my-diagram.png`（**建议使用英文、数字与短横线命名**，避免空格和特殊符号）。
-2. 在文章的 Markdown Frontmatter 中填写封面：
-   ```yaml
-   cover: "upload/my-cover.jpg"
-   ```
-   （如果不想设封面图，写 `cover: null`，系统会自动显示精致的亚麻压花植物封面。）
-3. 在 Markdown 正文中插入图片：
-   ```markdown
-   ![图片说明](upload/my-diagram.png)
-   ```
-   正文中的图片会自动支持**点击放大灯箱预览**，且无论部署在根路径还是子路径都能正常加载。
+### 2. 为某篇文章修改或添加图片（支持 `./图片名` 简写！）
+每篇文章对应一个与 `slug` 同名的小文件夹 `public/images/posts/<slug>/`：
+- **修改旧图**：直接打开 `public/images/posts/<这篇文章的slug>/`，替换同名图片即可，文章代码一行都不用改。
+- **添加新图**：把图片放入 `public/images/posts/<slug>/`（如 `fig1.png`），在文章里直接写**相对简写 `./fig1.png`**，渲染器会自动映射到该文章的专属图片目录：
+  - 封面用该文章自己的图：`cover: "./cover.jpg"`
+  - 封面复用公共图库：`cover: "images/covers/宇宙好美.jpg"`（不想设封面可填 `cover: null`）
+  - 正文插图：`![架构图](./fig1.png)`
+
+> 正文中的图片会自动支持**点击放大灯箱预览**，且无论部署在根路径还是子路径都能正常加载。
 
 ---
 
@@ -96,7 +104,8 @@ npm run preview
 ### 发布步骤
 
 1. 在 `src/content/posts/` 下新建一个 `.md` 文件，文件名建议用英文短横线，例如 `2026-neural-db-notes.md`。
-2. 在文件顶部写上 Frontmatter 元数据，下面直接写 Markdown 正文：
+2. 如文章有配图，在 `public/images/posts/` 下建一个同名文件夹 `public/images/posts/2026-neural-db-notes/`，把封面和插图放进去。
+3. 在 `.md` 文件顶部写上 Frontmatter 元数据，下面直接写 Markdown 正文：
 
 ```markdown
 ---
@@ -107,7 +116,7 @@ date: "2026-12-08"
 readingMinutes: 10
 categories: ["tech"]
 originalCategories: ["技术库存"]
-cover: "upload/my-cover.jpg"
+cover: "./cover.jpg"
 excerpt: "一句话中文简介，会显示在首页时间流和子分类卡片上。"
 excerptEn: "A concise English summary displayed when viewing in EN mode."
 ---
@@ -122,7 +131,7 @@ excerptEn: "A concise English summary displayed when viewing in EN mode."
   $$
 - **代码高亮**：支持 Python / C++ / SQL / Java / Bash / JS / TS 等语言。
 - **自动生成目录**：正文里的 `#`、`##`、`###` 标题会自动生成右侧目录卡片并支持点击跳转。
-- **本地图片**：`![架构图](upload/my-diagram.png)`
+- **本地图片（直接相对路径简写）**：`![架构图](./fig1.png)`（自动读取 `public/images/posts/2026-neural-db-notes/fig1.png`）。
 ```
 
 ### 可用的 `categories` 分类标识

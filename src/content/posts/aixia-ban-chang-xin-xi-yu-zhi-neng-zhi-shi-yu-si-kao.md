@@ -6,7 +6,7 @@ date: "2025-04-26"
 readingMinutes: 1
 categories: ["philosophy"]
 originalCategories: []
-cover: "upload/苏打绿.jpg"
+cover: "images/covers/苏打绿.jpg"
 excerpt: "To be published 。。。"
 excerptEn: "Reflections on information versus intelligence, and knowledge versus thinking in the next phase of AI. (To be published...)"
 ---

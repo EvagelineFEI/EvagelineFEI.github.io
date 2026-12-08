@@ -26,7 +26,7 @@ export const PostPage: React.FC = () => {
 
   const rendered = useMemo(() => {
     if (!post) return { html: '', headings: [] };
-    return renderArticleContent(post.content);
+    return renderArticleContent(post.content, post.slug);
   }, [post]);
 
   // Highlight active heading inside the enlarged sticky TOC while scrolling

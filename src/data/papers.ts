@@ -14,7 +14,7 @@ export const PAPER_PROJECT_POSTS: BlogPost[] = [
     readingMinutes: 6,
     categories: ['papers'],
     originalCategories: ['论文-项目介绍'],
-    cover: 'upload/宇宙好美.jpg',
+    cover: 'images/covers/宇宙好美.jpg',
     excerpt: 'EMNLP 2026 Findings 录用 · 面向神经图数据管理（Neural Graph Data Management）的系统化基准与评测。',
     excerptEn: 'Accepted at EMNLP 2026 Findings — a comprehensive benchmark towards Neural Graph Data Management.',
     content: `
@@ -40,7 +40,7 @@ export const PAPER_PROJECT_POSTS: BlogPost[] = [
     readingMinutes: 5,
     categories: ['papers'],
     originalCategories: ['论文-项目介绍'],
-    cover: 'upload/片刻永恒-xvlq.jpg',
+    cover: 'images/covers/片刻永恒-xvlq.jpg',
     excerpt: '博士阶段合作研究 · 探索可执行世界模型（Executable World Models）的无梯度优化框架。',
     excerptEn: 'PhD collaboration exploring gradient-free optimization methods for executable world models.',
     content: `
@@ -60,7 +60,7 @@ export const PAPER_PROJECT_POSTS: BlogPost[] = [
     readingMinutes: 8,
     categories: ['papers'],
     originalCategories: ['论文-项目介绍'],
-    cover: 'upload/无与伦比的美丽.jpg',
+    cover: 'images/covers/无与伦比的美丽.jpg',
     excerpt: 'VLDB 2024 录用 · 入选 2024 ACM SIGMOD Research Highlight Awards！结合手册知识提取与粗细粒度贝叶斯优化。',
     excerptEn: 'VLDB 2024 & 2024 ACM SIGMOD Research Highlight Award — manual-reading database knob tuning via GPT-guided Bayesian Optimization.',
     content: `
@@ -85,7 +85,7 @@ export const PAPER_PROJECT_POSTS: BlogPost[] = [
     readingMinutes: 4,
     categories: ['papers'],
     originalCategories: ['论文-项目介绍'],
-    cover: 'upload/春天-冬天.jpg',
+    cover: 'images/covers/春天-冬天.jpg',
     excerpt: 'SIGMOD Demo 2024 录用 · 交互式展示基于 GPT 的数据库手册知识提取与端到端自动参数调优流程。',
     excerptEn: 'SIGMOD Demo 2024 — interactive demonstration of GPT-based manual reading and end-to-end automated DBMS tuning.',
     content: `
@@ -106,7 +106,7 @@ export const PAPER_PROJECT_POSTS: BlogPost[] = [
     readingMinutes: 6,
     categories: ['papers'],
     originalCategories: ['论文-项目介绍'],
-    cover: 'upload/苏打绿.jpg',
+    cover: 'images/covers/苏打绿.jpg',
     excerpt: 'IEEE Transactions on Fuzzy Systems 2024 录用（唯一学生作者）· 大规模群体决策的智能双目标共识优化方法。',
     excerptEn: 'Published in IEEE Transactions on Fuzzy Systems (2024, sole student author) on bi-objective large-scale group decision-making.',
     content: `

@@ -6,7 +6,7 @@ date: "2025-04-26"
 readingMinutes: 9
 categories: ["life"]
 originalCategories: ["生活与诗"]
-cover: "upload/宇宙好美.jpg"
+cover: "images/covers/宇宙好美.jpg"
 excerpt: "今日基本结束毕业论文的攥写，窗外下起巴蜀的夜雨。今日亦结束了大学最后一次形教课，和辅导员老师还有同学们在二基楼前合影。照片里大家都笑得灿烂，可惜四年似乎太短，很多人我不认识。走过历史长廊，看到图书馆的玻璃映射着天空的悠远和深邃——我不禁想到，很多很多年以后，图书馆的玻璃碎了又换，换了又破之后，那些散"
 excerptEn: "Written on a rainy evening in Sichuan upon finishing my undergraduate thesis — memories of four years, teachers, friends, and growing up."
 ---
