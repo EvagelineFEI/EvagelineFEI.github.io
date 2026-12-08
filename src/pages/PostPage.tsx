@@ -4,6 +4,7 @@ import { Calendar, Clock, FileText, Leaf } from 'lucide-react';
 import { TopBar } from '../components/TopBar';
 import { Lightbox } from '../components/Lightbox';
 import { PressedFlowerBackdrop } from '../components/PressedFlowerBackdrop';
+import { PostCommentsSection } from '../components/PostCommentsSection';
 import { formatPostDate, getAllPosts, getPostBySlug } from '../data/posts';
 import { CategorySlug, getCategoryMeta } from '../data/categories';
 import { assetUrl } from '../utils/assetUrl';
@@ -202,7 +203,7 @@ export const PostPage: React.FC = () => {
             </div>
           </article>
 
-          {/* Enlarged, Generous Sticky Table of Contents on Desktop */}
+          {/* Sticky Table of Contents */}
           {hasToc && (
             <aside className="post-toc linen-paper" aria-label={t('文章目录', 'Table of Contents')}>
               <h2 className="post-toc-title" style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
@@ -228,6 +229,9 @@ export const PostPage: React.FC = () => {
             </aside>
           )}
         </div>
+
+        {/* Article Comments Section (historical Halo comments + new Quill & Bottle notes) */}
+        <PostCommentsSection postSlug={post.slug} />
 
         {/* Previous / Next Post Navigation */}
         {(prevPost || nextPost) && (

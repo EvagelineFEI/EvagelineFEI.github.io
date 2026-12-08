@@ -263,21 +263,21 @@ export const HomeMorphStage: React.FC<HomeMorphStageProps> = ({
   const { sidebarLeft, sidebarTop, sidebarWidth, heroCenterX } = metrics;
 
   // === 1. HERO & TARGET COORDINATES ===
-  // Polaroid start -> Sidebar Avatar target
-  const heroAvatarX = heroCenterX - 156;
-  const heroAvatarY = Math.max(150, Math.min(208, h * 0.245));
+  // Enlarged Polaroid start -> Neat Round Sidebar Avatar target
+  const heroAvatarX = heroCenterX - 182;
+  const heroAvatarY = Math.max(168, Math.min(220, h * 0.258));
   const targetAvatarX = sidebarLeft + sidebarWidth / 2;
   const targetAvatarY = sidebarTop + 76;
 
   const avatarX = lerp(heroAvatarX, targetAvatarX, ease);
   const avatarY = lerp(heroAvatarY, targetAvatarY, ease);
-  const avatarScale = lerp(1, 0.56, ease);
+  const avatarScale = lerp(1, 0.48, ease);
   const avatarRotate = lerp(-2.4, 0, ease);
   const polaroidFrameFade = 1 - smoothstep(0.12, 0.65, p);
   const circleAvatarReveal = smoothstep(0.35, 0.82, p);
 
   // Vertical Calling Card start -> glides smoothly below the Polaroid & condenses cleanly into Sidebar Bio
-  const heroCardX = heroCenterX + 106;
+  const heroCardX = heroCenterX + 118;
   const heroCardY = Math.max(182, Math.min(224, h * 0.262));
   const targetBioCenterX = sidebarLeft + sidebarWidth / 2;
   const targetBioCenterY = sidebarTop + 286;
@@ -443,7 +443,7 @@ export const HomeMorphStage: React.FC<HomeMorphStageProps> = ({
           className="morph-avatar-photo"
           style={{
             borderRadius: `${lerp(2, 50, smoothstep(0.15, 0.78, p))}%`,
-            transform: `translateY(${lerp(-11, 0, ease)}px)`,
+            transform: `translateY(${lerp(-14, 0, ease)}px)`,
           }}
         >
           <img src={assetUrl(PROFILE.avatar)} alt={PROFILE.nameEn} />

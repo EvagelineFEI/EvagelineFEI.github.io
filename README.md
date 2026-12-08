@@ -230,3 +230,34 @@ Google 判断某网页是不是「真正的 Yufei Li @ HKUST 主页」，最看�
 6. **旧博客过渡（如仍保留 `fei.host.sophylee.top`）**：在旧博客首页或 About 页顶部加一句提示链接指向 `https://evagelinefei.github.io/`，可平滑传递旧站权重。
 
 完成以上 3 步后，通常 **3～10 天**内搜索 `site:evagelinefei.github.io` 就能看到收录结果；随着外链生效，搜索 **`Yufei Li HKUST`** 就会把你的新主页推向前列！
+
+---
+
+## 八、留言与评论系统（漂流瓶叶笺 + 可选云端全站互通）
+
+- **历史评论已全部保留**：旧站 `fei.host.sophylee.top` 的 7 条历史读者评论与 2 条回复已永久迁移到 `src/data/comments.ts`，同时展示在对应文章底部与 `/#/guestbook` 留言叶子云的「文章留言」分类中。
+- **开箱即用**：目前访客无需登录即可点击首页「留言（信封）」或文章底部按钮打开**鹅毛笔漂流瓶信笺**写留言（署名与联系方式可选），提交后立即出现在叶子云与对应文章下（本机 `localStorage` 保存）。
+- **如何开启免费云端全站互通（让所有访客互相看到彼此的新留言）**：
+  项目已内置零依赖 **Supabase** 接口（见 `src/data/commentStore.ts`），只需 3 分钟免费开通：
+  1. 注册免费 [Supabase](https://supabase.com/) 项目，在 SQL Editor 运行一次建表语句：
+     ```sql
+     create table public.guestbook_messages (
+       id text primary key,
+       kind text not null check (kind in ('article', 'random')),
+       post_slug text,
+       author text,
+       contact text,
+       content text not null,
+       created_at timestamptz not null default now()
+     );
+     alter table public.guestbook_messages enable row level security;
+     create policy "public read" on public.guestbook_messages for select using (true);
+     create policy "public insert" on public.guestbook_messages for insert with check (char_length(content) > 0 and char_length(content) <= 2000);
+     ```
+  2. 获取 Supabase 连接信息（**不需要手动新建密钥**，建完项目会自动生成）：
+     - 在 Supabase 左侧进入 **Project Settings → Data API**（或 **API**），复制 **Project URL**（形如 `https://xxxxxx.supabase.co`）。
+     - 在 **Project Settings → API Keys** 中复制 **Publishable key**（`sb_publishable_...`）或 Legacy 中的 **`anon` public** key（`eyJ...`）均可——**切勿**使用 `secret` / `service_role` 密钥。
+  3. 在 GitHub 仓库页面进入 **Settings → Secrets and variables → Actions → Repository secrets → New repository secret**，新增以下两个 Secret：
+     - `VITE_SUPABASE_URL`：粘贴上一步的 Project URL
+     - `VITE_SUPABASE_ANON_KEY`：粘贴上一步的 Publishable key（或 `anon` public key）
+  4. `.github/workflows/deploy.yml` **已经预先配置好读取这两个环境变量**，无需修改代码；只需重新 push 或在 GitHub **Actions** 页面点击 **Run workflow** 重新部署即可全站实时互通！

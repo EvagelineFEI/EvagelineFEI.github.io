@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useLang } from '../i18n/LanguageContext';
 
 interface FunItem {
@@ -29,10 +30,10 @@ const FUN_ITEMS: FunItem[] = [
     id: 'guestbook',
     titleZh: '留言',
     titleEn: 'Guestbook',
-    subZh: '寄一封信 · 敬请期待',
-    subEn: 'Postbox opening soon',
-    toastZh: '✉️ 亚麻信箱正在准备火漆印章，留言功能即将上线…',
-    toastEn: '✉️ Preparing wax seals for the mailbox — guestbook coming soon…',
+    subZh: '漂流瓶叶笺 · 进入留言墙',
+    subEn: 'Open Leaf Cloud Guestbook',
+    toastZh: '',
+    toastEn: '',
     accent: '#9E6258',
     ribbonColors: ['#C78A7E', '#DFC686', '#86A38A'],
   },
@@ -132,10 +133,15 @@ function RibbonBurst({ item }: { item: FunItem }) {
 }
 
 export const HomeFunDock: React.FC = () => {
+  const navigate = useNavigate();
   const { t } = useLang();
   const [toast, setToast] = useState<string | null>(null);
 
   const handleClick = (item: FunItem) => {
+    if (item.id === 'guestbook') {
+      navigate('/guestbook');
+      return;
+    }
     const msg = t(item.toastZh, item.toastEn);
     setToast(msg);
     window.clearTimeout((window as unknown as { __funToastTimer?: number }).__funToastTimer);

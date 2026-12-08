@@ -367,11 +367,11 @@ button {
 /* Translucent Washi Tape Strip pinning the Polaroid to Linen */
 .washi-tape {
   position: absolute;
-  top: -13px;
+  top: -14px;
   left: 50%;
   transform: translateX(-50%) rotate(2.8deg);
-  width: 78px;
-  height: 22px;
+  width: 92px;
+  height: 24px;
   background: rgba(226, 212, 184, 0.72);
   border-top: 1px solid rgba(255, 252, 244, 0.55);
   border-bottom: 1px solid rgba(148, 130, 98, 0.22);
@@ -1681,8 +1681,8 @@ button {
 .morph-avatar-actor {
   position: fixed;
   z-index: 20;
-  width: 196px;
-  height: 222px;
+  width: 242px;
+  height: 278px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1699,15 +1699,15 @@ button {
   border: 1px solid rgba(138, 120, 92, 0.22);
   border-radius: 3px;
   box-shadow:
-    0 16px 34px -14px rgba(56, 44, 28, 0.28),
+    0 18px 38px -14px rgba(56, 44, 28, 0.28),
     0 3px 8px rgba(56, 44, 28, 0.08);
   pointer-events: none;
 }
 
 .morph-circle-rim {
   position: absolute;
-  width: 184px;
-  height: 184px;
+  width: 226px;
+  height: 226px;
   border-radius: 50%;
   background: #fdfbf6;
   border: 1.5px solid rgba(132, 114, 86, 0.28);
@@ -1718,8 +1718,8 @@ button {
 .morph-avatar-photo {
   position: relative;
   z-index: 2;
-  width: 172px;
-  height: 172px;
+  width: 214px;
+  height: 214px;
   overflow: hidden;
   background: var(--linen-warm);
   border: 1px solid rgba(110, 95, 72, 0.14);
@@ -2226,7 +2226,7 @@ button {
     justify-items: center;
   }
   .polaroid-card {
-    width: 164px;
+    width: 196px;
   }
   .letterpress-card {
     width: 100%;
@@ -2297,5 +2297,659 @@ button {
     background: var(--paper-card);
     border: 1px solid var(--thread-border);
     box-shadow: var(--shadow-card);
+  }
+}
+
+/* ===================================================
+   GUESTBOOK PAGE: LEAF CLOUD & QUILL BOTTLE LETTER
+   =================================================== */
+.guestbook-page {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 26px 88px;
+}
+
+.guestbook-hero {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 26px;
+}
+
+.guestbook-controls {
+  max-width: 780px;
+  margin: 0 auto 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.guestbook-compose-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(67, 107, 79, 0.34);
+  background: var(--forest-mid);
+  color: #faf6ee;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 24px -10px rgba(38, 68, 48, 0.42);
+  transition: transform 0.25s ease, background 0.2s ease, box-shadow 0.25s ease;
+}
+
+.guestbook-compose-btn:hover {
+  transform: translateY(-2px);
+  background: var(--forest-deep);
+  box-shadow: 0 14px 28px -10px rgba(38, 68, 48, 0.52);
+}
+
+.guestbook-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+/* Leaf Cloud Container (各留言条组成的叶子云) */
+.leaf-cloud-stage {
+  position: relative;
+  min-height: 440px;
+  padding: 36px 26px 46px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed rgba(132, 114, 86, 0.28);
+  background: radial-gradient(
+    ellipse 80% 72% at 50% 48%,
+    rgba(252, 249, 241, 0.64) 0%,
+    rgba(238, 230, 215, 0.18) 76%
+  );
+  overflow: hidden;
+}
+
+.leaf-cloud-bg-branch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.leaf-cloud-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 22px 20px;
+}
+
+.leaf-cloud-empty {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--ink-muted);
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+/* Individual Pressed Leaf-Slip Note Card */
+.leaf-slip-card {
+  position: relative;
+  width: 268px;
+  padding: 18px 20px 16px;
+  border-radius: 34px 6px 34px 6px;
+  border: 1px solid rgba(118, 104, 78, 0.24);
+  box-shadow: 0 12px 26px -14px rgba(56, 44, 28, 0.22), 0 2px 6px rgba(56, 44, 28, 0.05);
+  cursor: pointer;
+  overflow: hidden;
+  transform: rotate(var(--leaf-tilt, 0deg));
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.25s ease;
+}
+
+.leaf-slip--alt {
+  border-radius: 6px 34px 6px 34px;
+}
+
+.leaf-slip--wide {
+  width: 348px;
+}
+
+.leaf-slip--article {
+  background: linear-gradient(145deg, rgba(247, 250, 244, 0.96) 0%, rgba(232, 240, 228, 0.92) 100%);
+  color: #36563f;
+}
+
+.leaf-slip--random {
+  background: linear-gradient(145deg, rgba(252, 248, 241, 0.96) 0%, rgba(242, 235, 228, 0.92) 100%);
+  color: #7c544a;
+}
+
+.leaf-slip-card:hover {
+  transform: rotate(0deg) translateY(-6px) scale(1.025);
+  border-color: rgba(67, 107, 79, 0.46);
+  box-shadow: 0 22px 40px -14px rgba(48, 38, 24, 0.28), 0 5px 12px rgba(48, 38, 24, 0.08);
+  z-index: 6;
+}
+
+.leaf-slip-vein {
+  position: absolute;
+  right: -12px;
+  bottom: -10px;
+  width: 150px;
+  height: 100px;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.leaf-slip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.leaf-slip-badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.78);
+  border: 1px solid rgba(118, 104, 78, 0.22);
+}
+
+.leaf-slip-date {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.leaf-slip-text {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+
+.leaf-slip-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.leaf-slip-author {
+  font-weight: 600;
+}
+
+.leaf-slip-replies {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--forest-mid);
+}
+
+.leaf-slip-post-link {
+  position: relative;
+  z-index: 2;
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(100, 118, 96, 0.28);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--forest-deep);
+  transition: color 0.2s ease;
+}
+
+.leaf-slip-post-link span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaf-slip-post-link:hover {
+  color: var(--forest-mid);
+  text-decoration: underline;
+}
+
+/* Quill & Bottle Letter Composer Modal */
+.bottle-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(34, 38, 32, 0.46);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: modalFadeIn 0.22s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.bottle-letter-sheet,
+.leaf-detail-modal {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  padding: 28px 34px 28px;
+  box-shadow: 0 30px 70px -18px rgba(32, 26, 18, 0.36);
+  animation: sheetRise 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheetRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bottle-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--thread-border);
+  background: rgba(250, 246, 238, 0.9);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bottle-close-btn:hover {
+  background: var(--linen-warm);
+  color: var(--ink-primary);
+}
+
+.bottle-letter-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed rgba(132, 114, 86, 0.28);
+}
+
+.bottle-letter-title {
+  margin: 0 0 5px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--forest-deep);
+}
+
+.bottle-letter-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.bottle-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bottle-kind-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bottle-kind-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--thread-border);
+  background: rgba(242, 236, 224, 0.6);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.bottle-kind-pill.active {
+  background: var(--forest-mid);
+  border-color: var(--forest-mid);
+  color: #faf6ee;
+}
+
+.bottle-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bottle-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.bottle-input,
+.bottle-select,
+.bottle-textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(132, 114, 86, 0.28);
+  background: rgba(255, 253, 248, 0.9);
+  padding: 10px 13px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink-primary);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Ruled cotton-paper letter texture for textarea */
+.bottle-textarea {
+  line-height: 28px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(132, 114, 86, 0.16) 27px,
+    rgba(132, 114, 86, 0.16) 28px
+  );
+  background-attachment: local;
+  resize: vertical;
+}
+
+.bottle-input:focus,
+.bottle-select:focus,
+.bottle-textarea:focus {
+  border-color: var(--forest-mid);
+  box-shadow: 0 0 0 3px rgba(67, 107, 79, 0.12);
+}
+
+.bottle-optional-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bottle-form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.bottle-storage-hint {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.bottle-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  background: #9e564a;
+  color: #faf6ee;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 22px -10px rgba(130, 58, 46, 0.55);
+  transition: transform 0.22s ease, background 0.2s ease;
+}
+
+.bottle-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #844338;
+}
+
+.bottle-submit-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Expanded Leaf Note Detail Modal */
+.leaf-detail-content {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--ink-primary);
+  white-space: pre-wrap;
+}
+
+.leaf-detail-author-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.leaf-detail-contact {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  background: rgba(235, 226, 210, 0.7);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.leaf-detail-replies {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(132, 114, 86, 0.28);
+}
+
+.leaf-detail-replies-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.leaf-reply-item {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(242, 236, 224, 0.62);
+  border-left: 2.5px solid var(--forest-mid);
+  margin-bottom: 8px;
+}
+
+.leaf-reply-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.leaf-reply-head strong {
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leaf-reply-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.owner-badge,
+.migrated-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(67, 107, 79, 0.14);
+  color: var(--forest-deep);
+}
+
+.migrated-pill {
+  background: rgba(154, 123, 54, 0.14);
+  color: #6b531d;
+  margin-left: 8px;
+}
+
+/* Article Bottom Comments Section */
+.post-comments-card {
+  margin-top: 28px;
+  padding: 28px 32px 30px;
+  border-radius: var(--radius-lg);
+}
+
+.post-comments-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed rgba(132, 114, 86, 0.28);
+}
+
+.post-comments-title {
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--forest-deep);
+}
+
+.post-comments-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.post-comments-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+.post-comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.post-comment-item {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(242, 236, 224, 0.48);
+  border: 1px solid rgba(132, 114, 86, 0.2);
+}
+
+.post-comment-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.post-comment-author {
+  font-size: 14.5px;
+  color: var(--ink-primary);
+}
+
+.post-comment-date {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.post-comment-body {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  white-space: pre-wrap;
+}
+
+.post-comment-replies {
+  margin-top: 12px;
+  padding-left: 12px;
+}
+
+@media (max-width: 640px) {
+  .bottle-letter-sheet,
+  .leaf-detail-modal {
+    padding: 22px 20px;
+  }
+  .bottle-letter-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .bottle-optional-grid {
+    grid-template-columns: 1fr;
+  }
+  .leaf-slip-card,
+  .leaf-slip--wide {
+    width: 100%;
+    transform: none;
+  }
+  .post-comments-card {
+    padding: 22px 20px;
   }
 }

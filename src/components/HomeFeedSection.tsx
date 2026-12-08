@@ -120,6 +120,9 @@ export const HomeFeedSection: React.FC<HomeFeedSectionProps> = ({
                 <User size={13} />
                 <span>{t('关于我', 'About')}</span>
               </Link>
+              <Link to="/guestbook" className="linen-pill-btn">
+                <span>✉ {t('留言', 'Guestbook')}</span>
+              </Link>
               {CATEGORIES.map((cat) => (
                 <Link key={cat.slug} to={`/category/${cat.slug}`} className="linen-pill-btn">
                   <MiniLeafIcon color={cat.accent} />

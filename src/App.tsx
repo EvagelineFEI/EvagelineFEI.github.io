@@ -5,6 +5,7 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { CategoryPage } from './pages/CategoryPage';
 import { PostPage } from './pages/PostPage';
+import { GuestbookPage } from './pages/GuestbookPage';
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -25,6 +26,7 @@ export const App: React.FC = () => {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/category/:slug" element={<CategoryPage />} />
             <Route path="/post/:slug" element={<PostPage />} />
+            <Route path="/guestbook" element={<GuestbookPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </div>
