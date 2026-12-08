@@ -56,8 +56,11 @@ function mergeAndSort(lists: GuestbookMessage[][]): GuestbookMessage[] {
   );
 }
 
-/** Synchronous snapshot of historical + local messages for instant render */
+/** Synchronous snapshot of historical (+ local when offline-only) messages for instant render */
 export function getInitialMessages(): GuestbookMessage[] {
+  if (isCloudSyncEnabled) {
+    return mergeAndSort([HISTORICAL_MESSAGES]);
+  }
   return mergeAndSort([HISTORICAL_MESSAGES, readLocalMessages()]);
 }
 
@@ -96,7 +99,8 @@ export async function loadAllMessages(): Promise<GuestbookMessage[]> {
       createdAt: r.created_at,
       replies: [],
     }));
-    return mergeAndSort([HISTORICAL_MESSAGES, local, remote]);
+    // Cloud is the source of truth when online so deleting a row in Supabase immediately hides it everywhere
+    return mergeAndSort([HISTORICAL_MESSAGES, remote]);
   } catch {
     return mergeAndSort([HISTORICAL_MESSAGES, local]);
   }
@@ -128,10 +132,6 @@ export async function addGuestbookMessage(input: NewMessageInput): Promise<{
     replies: [],
   };
 
-  // Persist immediately in localStorage so the author always sees their bottle right away
-  const local = readLocalMessages();
-  saveLocalMessages([message, ...local]);
-
   // If Supabase cloud backend is configured, publish globally for all visitors
   let syncedToCloud = false;
   if (isCloudSyncEnabled) {
@@ -156,6 +156,12 @@ export async function addGuestbookMessage(input: NewMessageInput): Promise<{
     } catch {
       syncedToCloud = false;
     }
+  }
+
+  // Only persist into browser localStorage when cloud sync is disabled or offline
+  if (!syncedToCloud) {
+    const local = readLocalMessages();
+    saveLocalMessages([message, ...local]);
   }
 
   return { message, syncedToCloud };
