@@ -1,0 +1,203 @@
+/* Editorial Prose Styling inside Linen Cover-Card Articles */
+.linen-prose {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink-primary);
+  word-break: break-word;
+}
+
+.linen-prose h1,
+.linen-prose h2,
+.linen-prose h3,
+.linen-prose h4 {
+  font-family: var(--font-serif);
+  color: var(--forest-deep);
+  margin-top: 2em;
+  margin-bottom: 0.7em;
+  line-height: 1.32;
+  scroll-margin-top: 86px;
+}
+
+.linen-prose h1 {
+  font-size: 1.85em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px dashed rgba(132, 114, 86, 0.32);
+}
+
+.linen-prose h2 {
+  font-size: 1.5em;
+}
+
+.linen-prose h3 {
+  font-size: 1.24em;
+}
+
+.linen-prose p {
+  margin: 0 0 1.15em;
+}
+
+.linen-prose a {
+  color: var(--forest-mid);
+  text-decoration: underline;
+  text-decoration-color: rgba(63, 107, 76, 0.38);
+  text-underline-offset: 3px;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.linen-prose a:hover {
+  color: var(--forest-deep);
+  text-decoration-color: var(--forest-deep);
+}
+
+.linen-prose blockquote {
+  margin: 1.4em 0;
+  padding: 14px 20px;
+  border-left: 3px solid var(--forest-mid);
+  background: rgba(235, 226, 210, 0.52);
+  border-radius: 0 12px 12px 0;
+  color: var(--ink-secondary);
+}
+
+.linen-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.linen-prose ul,
+.linen-prose ol {
+  padding-left: 1.6em;
+  margin: 0.8em 0 1.2em;
+}
+
+.linen-prose li {
+  margin: 0.35em 0;
+}
+
+.linen-prose img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.4em auto;
+  border-radius: 12px;
+  border: 1px solid rgba(132, 114, 86, 0.22);
+  box-shadow: 0 8px 22px -10px rgba(52, 41, 26, 0.22);
+  cursor: zoom-in;
+}
+
+.linen-prose hr {
+  border: none;
+  border-top: 1px dashed rgba(132, 114, 86, 0.36);
+  margin: 2.2em 0;
+}
+
+/* Preserve Halo 2-column poetry & photo blocks cleanly */
+.linen-prose .columns {
+  display: flex;
+  gap: 16px;
+  margin: 1.2em 0;
+}
+
+.linen-prose .columns .column {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .linen-prose .columns {
+    flex-direction: column;
+  }
+}
+
+/* Inline & Block Code */
+.linen-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  background: rgba(223, 212, 192, 0.56);
+  color: #2c4a34;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.linen-prose pre {
+  margin: 1.4em 0;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #272d26;
+  color: #ece6d9;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.65;
+  box-shadow: 0 10px 26px -12px rgba(28, 33, 27, 0.45);
+}
+
+.linen-prose pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Highlight.js warm botanical dark palette */
+.linen-prose .hljs-keyword,
+.linen-prose .hljs-selector-tag {
+  color: #a9d18e;
+}
+.linen-prose .hljs-string,
+.linen-prose .hljs-title {
+  color: #e6c78c;
+}
+.linen-prose .hljs-comment {
+  color: #8b9687;
+  font-style: italic;
+}
+.linen-prose .hljs-number,
+.linen-prose .hljs-literal {
+  color: #d99c82;
+}
+.linen-prose .hljs-built_in,
+.linen-prose .hljs-type {
+  color: #9ac6b8;
+}
+
+/* Tables */
+.linen-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 14.5px;
+  display: block;
+  overflow-x: auto;
+}
+
+.linen-prose th,
+.linen-prose td {
+  border: 1px solid rgba(132, 114, 86, 0.28);
+  padding: 9px 13px;
+  text-align: left;
+}
+
+.linen-prose th {
+  background: rgba(235, 226, 210, 0.72);
+  font-weight: 600;
+  color: var(--forest-deep);
+}
+
+/* KaTeX math display overflow safety */
+.linen-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 0;
+}
+
+/* Collapsible details */
+.linen-prose details {
+  background: rgba(242, 236, 224, 0.65);
+  border: 1px solid rgba(132, 114, 86, 0.24);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 1em 0;
+}
+
+.linen-prose summary {
+  cursor: pointer;
+  color: var(--forest-deep);
+}
